@@ -1,0 +1,17 @@
+{
+  "name": "br-os",
+  "main": "./dist/_worker.js/index.js",
+  "compatibility_date": "2026-12-24",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "accounts",
+      "database_id": "d6a5aa77-0e59-4314-9f69-0686f9796fb0"
+    }
+  ]
+}
