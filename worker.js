@@ -2,16 +2,16 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
 
-    // Read the first entry from your "accounts" table
+    // Read the first entry from your "users" table
     if (url.pathname === "/api/test-account") {
       try {
-        const firstAccount = await env.DB.prepare(
-          "SELECT * FROM accounts LIMIT 1"
+        const firstUser = await env.DB.prepare(
+          "SELECT * FROM users LIMIT 1"
         ).first();
 
         return Response.json({
           ok: true,
-          firstAccount: firstAccount || "Table is empty (0 rows)"
+          firstUser: firstUser || "Table is empty (0 rows)"
         });
       } catch (err) {
         return Response.json({ ok: false, error: err.message }, { status: 500 });
