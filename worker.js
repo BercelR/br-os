@@ -17,22 +17,31 @@ export default {
         return Response.json({ ok: false, error: err.message }, { status: 500 });
       }
     }
-  if (url.pathname === "/api/login") {
-      try {
-        const firstUser = await env.DB.prepare(
-          "SELECT * FROM users"
-        ).all();
+if (url.pathname === "/api/login") {
+  try {
+    const queryResult = await env.DB.prepare(
+      "SELECT * FROM users"
+    ).all();
+     const dParam = url.searchParams.get("user");
+    // A lekérdezett sorok tömbje a .results alatt van
+    const users = queryResult.results;
 
-        return Response.json({
+    // Itt már használható a .forEach()
+    users.forEach((user) => {
+      if(user.username == dParam){
           ok: true,
-          firstUser: firstUser || "Table is empty (0 rows)"
+          users: users.length > 0 ? user.id : "Table is empty (0 rows)"
         });
-      } catch (err) {
-        return Response.json({ ok: false, error: err.message }, { status: 500 });
       }
-    }
-    // Serve your normal HTML files for everything else
-    return env.ASSETS.fetch(request);
+      console.log(user.email); // Például kiíratás vagy adatfeldolgozás
+    });
+
+    return Response.json({
+      ok: true,
+      users: users.length > 0 ? users : "Table is empty (0 rows)"
+    });
+  } catch (err) {
+    return Response.json({ ok: false, error: err.message }, { status: 500 });
   }
-  
-};
+}
+
