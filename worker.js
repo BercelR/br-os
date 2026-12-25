@@ -31,7 +31,7 @@ if (url.pathname === "/api/login") {
       if(user.username == dParam){
         return Response.json({
           ok: true,
-          users: users.length > 0 ? user.id : "Table is empty (0 rows)"
+          users: user.id 
         });
       }
       console.log(user.email); // Például kiíratás vagy adatfeldolgozás
