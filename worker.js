@@ -21,7 +21,7 @@ export default {
       try {
         const firstUser = await env.DB.prepare(
           "SELECT * FROM users"
-        ).first();
+        );
 
         return Response.json({
           ok: true,
