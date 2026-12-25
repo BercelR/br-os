@@ -98,6 +98,13 @@ export default {
 
         // Check if this user already has a token in the "token" table
         const existingToken = await findTokenByUserId(env.DB, matchedUser.id);
+        const egyNapMs = 24 * 60 * 60 * 1000; // 86400000
+
+        // Ha az 'a' legalább 1 nappal nagyobb (későbbi), mint a 'b':
+        if (Date.now() - existingToken.lastedit > egyNapMs) {
+            // Ide jön, amit csinálni kell
+            console.log("Az 'a' több mint 1 nappal nagyobb!");
+        }
 
         if (!existingToken) {
           const token = generateToken();
