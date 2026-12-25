@@ -17,32 +17,44 @@ export default {
         return Response.json({ ok: false, error: err.message }, { status: 500 });
       }
     }
-if (url.pathname === "/api/login") {
-  try {
-    const queryResult = await env.DB.prepare(
-      "SELECT * FROM users"
-    ).all();
-     const dParam = url.searchParams.get("user");
-    // A lekérdezett sorok tömbje a .results alatt van
-    const users = queryResult.results;
 
-    // Itt már használható a .forEach()
-    users.forEach((user) => {
-      if(user.username == dParam){
-        return Response.json({
-          ok: true,
-          users: user.id 
-        });
+    if (url.pathname === "/api/login") {
+      try {
+        const dParam = url.searchParams.get("user");
+
+        if (!dParam) {
+          return Response.json(
+            { ok: false, error: "Missing ?user= parameter" },
+            { status: 400 }
+          );
+        }
+
+        const queryResult = await env.DB.prepare(
+          "SELECT * FROM users"
+        ).all();
+
+        const users = queryResult.results;
+
+        // Use .find() instead of .forEach() so you can return the match
+        const matchedUser = users.find((user) => user.username === dParam);
+
+        if (matchedUser) {
+          return Response.json({
+            ok: true,
+            userId: matchedUser.id
+          });
+        }
+
+        return Response.json(
+          { ok: false, error: "User not found" },
+          { status: 404 }
+        );
+      } catch (err) {
+        return Response.json({ ok: false, error: err.message }, { status: 500 });
       }
-      console.log(user.email); // Például kiíratás vagy adatfeldolgozás
-    });
+    }
 
-    return Response.json({
-      ok: true,
-      users: users.length > 0 ? users : "Table is empty (0 rows)"
-    });
-  } catch (err) {
-    return Response.json({ ok: false, error: err.message }, { status: 500 });
+    // Serve your normal HTML files for everything else
+    return env.ASSETS.fetch(request);
   }
-}
-
+};
