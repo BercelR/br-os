@@ -1,3 +1,35 @@
+function is_bot(pathname) {
+  const path = pathname.toLowerCase();
+
+  const exactTraps = [
+    "/xmlrpc.php",
+    "/wlwmanifest.xml",
+    "/config.php",
+    "/config.json",
+    "/web.config",
+    "/admin",
+    "/administrator",
+    "/cpanel",
+    "/server-status",
+    "/backup.zip",
+    "/backup.sql",
+    "/dump.sql",
+    "/db.sql",
+    "/.ds_store"
+  ];
+
+  return (
+    path.startsWith("/.env") ||
+    path.startsWith("/.git") ||
+    path.startsWith("/.svn") ||
+    path.startsWith("/.aws") ||
+    path.startsWith("/wp-") ||
+    path.includes("phpmyadmin") ||
+    path.includes("/pma") ||
+    exactTraps.includes(path)
+  );
+}
+
 async function findTokenByUserId(db, userId) {
   return await db
     .prepare("SELECT * FROM token WHERE userid = ?")
@@ -30,7 +62,7 @@ export default {
     const url = new URL(request.url);
 
     // Read the first entry from your "users" table
-    if (url.pathname === "/.env") 
+    if (is_bot(url.pathname)) 
     {
       ctx.waitUntil(incrementBotCount(env));
 
