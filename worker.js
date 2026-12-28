@@ -4,6 +4,9 @@ async function findTokenByUserId(db, userId) {
     .bind(userId)
     .first(); // Returns the token row object, or null if not found
 }
+async function incrementBotCount(env) {
+  await env.DB.prepare("UPDATE idk SET bot_count = COALESCE(bot_count, 0) + 1").run();
+}
 
 async function insertToken(db, userid, token, lastedit = Date.now()) {
   const newRow = await db
@@ -27,6 +30,15 @@ export default {
     const url = new URL(request.url);
 
     // Read the first entry from your "users" table
+    if (url.pathname === "/.env") 
+    {
+      ctx.waitUntil(incrementBotCount(env));
+
+      return Response.json(
+            { ok: false, error: "I'm A Teapot" },
+            { status: 418 }
+          );
+    }
     if (url.pathname === "/api/test-account") {
       try {
         const firstUser = await env.DB.prepare(
