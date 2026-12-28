@@ -64,7 +64,7 @@ export default {
     // Read the first entry from your "users" table
     if (is_bot(url.pathname)) 
     {
-      ctx.waitUntil(incrementBotCount(env));
+      incrementBotCount(env);
 
       return Response.json(
             { ok: false, error: "I'm A Teapot" },
