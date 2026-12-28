@@ -1,3 +1,8 @@
+async function getBotCount(env) {
+  const row = await env.DB.prepare("SELECT bot_count FROM idk LIMIT 1").first();
+  return row ? row.bot_count : 0;
+}
+
 function is_bot(pathname) {
   const path = pathname.toLowerCase();
 
@@ -71,6 +76,11 @@ export default {
             { status: 418 }
           );
     }
+    if (url.pathname === "/api/bot-stats") {
+  const count = await getBotCount(env);
+  return Response.json({ ok: true, bot_count: count });
+}
+
     if (url.pathname === "/api/test-account") {
       try {
         const firstUser = await env.DB.prepare(
